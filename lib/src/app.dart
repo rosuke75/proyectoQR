@@ -20,7 +20,6 @@ class HomepageState extends State<Homepage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Logo - AQUÍ PUEDES AGREGAR TU IMAGEN
                 Container(
                   width: 100,
                   height: 100,
