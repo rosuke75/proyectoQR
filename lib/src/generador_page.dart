@@ -21,7 +21,7 @@ class _GeneradorPageState extends State<GeneradorPage> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("✅ QR guardado en Firestore")),
+        const SnackBar(content: Text(" QR guardado en Firestore")),
       );
     } catch (e) {
       ScaffoldMessenger.of(

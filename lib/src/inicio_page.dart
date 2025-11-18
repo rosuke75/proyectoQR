@@ -1,8 +1,8 @@
-import 'package:ejemploa/src/generador_page.dart';
 import 'package:flutter/material.dart';
 import 'scanner_page.dart';
 import 'historial.dart';
 import 'resultado.dart';
+import 'generador_page.dart';
 
 class InicioPage extends StatelessWidget {
   const InicioPage({super.key});
@@ -10,14 +10,19 @@ class InicioPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromARGB(
+        255,
+        54,
+        54,
+        54,
+      ), // ✅ Fondo gris acero
       appBar: AppBar(
         title: const Text("Pantalla de inicio"),
-        backgroundColor: Colors.blue,
+        backgroundColor: const Color.fromARGB(255, 75, 75, 76),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
-              // Cierra sesión y regresa al login
               Navigator.pushReplacementNamed(context, '/');
             },
           ),
@@ -30,109 +35,85 @@ class InicioPage extends StatelessWidget {
           children: [
             const Text(
               "Bienvenido al lector de códigos QR",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.white, 
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 30),
 
-            // Botón para abrir el escáner
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blueAccent,
-                minimumSize: const Size(double.infinity, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.qr_code_scanner, size: 30),
-              label: const Text(
-                "Escanear Código QR",
-                style: TextStyle(fontSize: 18),
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const ScannerPage()),
-                );
-              },
+            // Botón: Escanear QR
+            _buildButton(
+              context,
+              label: "Escanear Código QR",
+              icon: Icons.qr_code_scanner,
+              color: Colors.blueAccent,
+              destination: const ScannerPage(),
             ),
 
             const SizedBox(height: 20),
 
-            // Botón para ir al historial
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                minimumSize: const Size(double.infinity, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.history, size: 30),
-              label: const Text(
-                "Ver historial",
-                style: TextStyle(fontSize: 18),
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const HistorialPage(),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 20),
-
-            // Botón para ir al generador de QR
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 73, 238, 64),
-                minimumSize: const Size(double.infinity, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.qr_code_2, size: 30),
-              label: const Text(
-                "Generar código QR",
-                style: TextStyle(fontSize: 18),
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const GeneradorPage(),
-                  ),
-                );
-              },
+            // Botón: Ver historial
+            _buildButton(
+              context,
+              label: "Ver historial",
+              icon: Icons.history,
+              color: Colors.green,
+              destination: const HistorialPage(),
             ),
 
             const SizedBox(height: 20),
 
-            // Botón para ir a la pantalla de resultados
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 72, 0, 255),
-                minimumSize: const Size(double.infinity, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.article_outlined, size: 30),
-              label: const Text("Qr Guardados", style: TextStyle(fontSize: 18)),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ResultadoPage(),
-                  ),
-                );
-              },
+            // Botón: Generar QR
+            _buildButton(
+              context,
+              label: "Generar código QR",
+              icon: Icons.qr_code_2,
+              color: const Color.fromARGB(255, 73, 238, 64),
+              destination: const GeneradorPage(),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Botón: QR guardados
+            _buildButton(
+              context,
+              label: "QR Guardados",
+              icon: Icons.article_outlined,
+              color: const Color.fromARGB(255, 78, 57, 132),
+              destination: const ResultadoPage(),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildButton(
+    BuildContext context, {
+    required String label,
+    required IconData icon,
+    required Color color,
+    required Widget destination,
+  }) {
+    return ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        minimumSize: const Size(double.infinity, 60),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.zero, 
+        ),
+      ),
+      icon: Icon(icon, size: 30),
+      label: Text(label, style: const TextStyle(fontSize: 18)),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => destination),
+        );
+      },
     );
   }
 }
