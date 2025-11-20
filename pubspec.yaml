@@ -5,12 +5,12 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.0-162.1.beta
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  url_launcher: ^6.3.0
+  url_launcher: ^6.1.7
   mobile_scanner: ^7.1.3
   cupertino_icons: ^1.0.8
   qr_flutter: ^4.1.0
@@ -25,14 +25,10 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-# --- Sección de Flutter Corregida ---
 flutter:
-  # 1. Declaración de Assets (imágenes y carpetas)
   assets:
     - images/monito.jpg
-    - fonts/  # Declara la carpeta completa para que Flutter pueda acceder a ella.
 
-  # 2. Declaración de Fuentes
   fonts:
     - family: NerkoOne
       fonts:

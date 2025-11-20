@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Proyecto QR',
       theme: ThemeData(
-        useMaterial3: true, 
+        useMaterial3: false, 
         fontFamily: 'MaterialIcons', 
         primarySwatch: Colors.deepPurple,
         scaffoldBackgroundColor: const Color(0xFFF5F5F5),
@@ -34,7 +34,6 @@ class MyApp extends StatelessWidget {
 
       // Rutas nombradas para navegación
       routes: {
-        '/inicio': (context) => const InicioPage(),
         '/login': (context) => const LoginPage(),
         // Puedes agregar más rutas aquí si lo necesitas
       },

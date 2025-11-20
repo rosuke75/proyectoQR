@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ejemploa/src/inicio_page.dart';
+import 'package:ejemploa/signup_page.dart'; // Asegúrate de crear esta página
+import 'package:ejemploa/recuperar_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -29,7 +31,9 @@ class _LoginPageState extends State<LoginPage> {
       if (snapshot.docs.isNotEmpty) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const InicioPage()),
+          MaterialPageRoute(
+            builder: (context) => InicioPage(userEmail: user),
+          ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -67,14 +71,14 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 30),
               TextField(
                 controller: userController,
-                style: const TextStyle(color: Colors.white), 
+                style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: const Color.fromARGB(255, 30, 29, 38),
                   labelText: "Correo electrónico",
-                  labelStyle: const TextStyle(color: Colors.white), 
+                  labelStyle: const TextStyle(color: Colors.white),
                   hintText: "Introduce tu correo electrónico",
-                  hintStyle: const TextStyle(color: Colors.white70), 
+                  hintStyle: const TextStyle(color: Colors.white70),
                   border: const OutlineInputBorder(),
                 ),
               ),
@@ -82,32 +86,37 @@ class _LoginPageState extends State<LoginPage> {
               TextField(
                 controller: passController,
                 obscureText: true,
-                style: const TextStyle(color: Colors.white), 
+                style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: const Color.fromARGB(255, 27, 26, 37),
                   labelText: "Contraseña",
-                  labelStyle: const TextStyle(color: Colors.white), 
+                  labelStyle: const TextStyle(color: Colors.white),
                   hintText: "Introduce tu contraseña",
-                  hintStyle: const TextStyle(color: Colors.white70), 
+                  hintStyle: const TextStyle(color: Colors.white70),
                   border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 10),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const RecuperarPage()),
+                  );
+                },
                 child: const Text(
                   "¿Has olvidado tu contraseña?",
                   style: TextStyle(color: Color.fromARGB(255, 114, 108, 108)),
                 ),
               ),
               const SizedBox(height: 20),
-
               ElevatedButton(
                 onPressed: _login,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue, 
-                  foregroundColor: Colors.white, 
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 40,
                     vertical: 15,
@@ -120,7 +129,12 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 20),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SignupPage()),
+                  );
+                },
                 child: const Text(
                   "¿No tienes una cuenta? SIGN UP",
                   style: TextStyle(color: Color.fromARGB(255, 130, 124, 124)),
